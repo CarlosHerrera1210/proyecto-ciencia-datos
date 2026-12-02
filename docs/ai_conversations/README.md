@@ -10,3 +10,4 @@ Esta carpeta guarda las conversaciones completas con el asistente de IA, organiz
 | `01_planning.md` | 1. Planteamiento: pregunta analítica y subpreguntas |
 | `02_data_dictionary.md` | 2. Diccionario de datos y verificación del dataset |
 | `03_data_loading.md` | 3. Carga y validación de los datos |
+| `04_univariate_analysis.md` | 4. Análisis univariado |

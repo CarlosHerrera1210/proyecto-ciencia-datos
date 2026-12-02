@@ -309,46 +309,64 @@ No uses bucles anidados.
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code · Claude Opus 5.5 |
+| Técnica(s) de prompting | Contexto estructurado, restricciones, formato de salida |
+| Objetivo del prompt | Generar funciones reutilizables para las medidas de tendencia central, dispersión y frecuencias de las variables del proyecto |
+| Evidencia del resultado | Sección «4.1 Variables cuantitativas» y «4.2 Variables cualitativas» de [`notebooks/analytical_report.ipynb`](notebooks/analytical_report.ipynb); sección 6.1 de [`reports/analytical_report.md`](reports/analytical_report.md); [`docs/ai_conversations/04_univariate_analysis.md`](docs/ai_conversations/04_univariate_analysis.md) |
 
 ```text
+Contexto: en el notebook ya tengo cargados los DataFrames pedidos (1 fila por pedido) e items
+(1 fila por artículo). Variables:
+- Cuantitativas: n_items (Int16, nulo en pedidos sin artículos), days_since_prior_order (Int8,
+  nulo en primeros pedidos, tope 30), order_number (int16), order_hour_of_day (int8),
+  reorder_rate (float64, proporción 0-1).
+- Cualitativas: time_slot, day_name, customer_stage (category ordenadas), is_weekend (bool),
+  department (category, en items).
 
+Tarea: escribe dos funciones reutilizables.
+1. resumen_cuantitativo(serie): devuelve un dict con n, media, mediana, moda, desv_estandar,
+   minimo, maximo, rango, Q1, Q3, IQR y asimetria.
+2. frecuencias(serie): devuelve un DataFrame con las frecuencias absolutas (value_counts) y el
+   porcentaje (value_counts(normalize=True)), respetando el orden de las categorías.
+
+Restricciones:
+- Excluye los nulos sin rellenarlos.
+- reorder_rate debe analizarse solo en pedidos recurrentes con artículos (en el primer pedido la
+  recompra es imposible).
+- Incluye también describe() de las variables cuantitativas, porque la guía lo pide.
+Formato: código comentado y una tabla final con una fila por variable.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Ejecuté las funciones y comparé sus resultados con `describe()`: la media, los cuartiles, el mínimo y el máximo coinciden (`n_items`: media 10,1, Q1 5, mediana 8, Q3 14). Confirmé en la documentación oficial de Pandas que `skew()`, `mode()` y `value_counts(normalize=True)` existen. Mantuve la restricción de calcular `reorder_rate` solo en los pedidos recurrentes.
 
 **Prompt 2:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code · Claude Opus 5.5 |
+| Técnica(s) de prompting | Cadena de pensamiento (paso a paso), contexto estructurado, delimitadores |
+| Objetivo del prompt | Interpretar paso a paso la relación entre media, mediana y asimetría de cada variable y elegir la medida típica que se reporta |
+| Evidencia del resultado | Celda de interpretación bajo la tabla de variables cuantitativas del notebook; [`docs/ai_conversations/04_univariate_analysis.md`](docs/ai_conversations/04_univariate_analysis.md) |
 
 ```text
+Estos son mis resultados reales del análisis univariado:
 
+"""
+variable                    media  mediana  moda  desv  Q1    Q3    asimetria
+n_items                     10.10  8.00     5.0   7.54  5.00  14.00  1.56
+days_since_prior_order      11.10  7.00     30.0  9.19  4.00  15.00  0.99
+order_number                17.16  11.00    1.0   17.70 5.00  23.00  1.81
+order_hour_of_day           13.45  13.00    10.0  4.22  10.00 16.00 -0.08
+reorder_rate (recurrentes)  0.64   0.68     1.0   0.31  0.42  0.93  -0.52
+"""
+
+Explica paso a paso, para cada variable: (1) qué indica la relación entre media y mediana,
+(2) qué dice la asimetría, (3) qué medida conviene reportar como valor típico y por qué.
+Después redacta una interpretación de máximo 2 líneas por variable para mi notebook.
+No uses cifras que no estén en la tabla.
 ```
 
-**Verificación y ajustes:**
-
-**Prompt 3:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
+**Verificación y ajustes:** Le di a la IA mis resultados reales delimitados con comillas triples para que no inventara cifras. Corregí la lectura de la moda de `days_since_prior_order` (30): no significa que los clientes compren cada mes, porque 30 es el tope del registro («30 días o más»), como mostró el diagnóstico de la EV05. Comprobé que cada cifra de la interpretación aparece en una salida del notebook.
 
 ---
 
