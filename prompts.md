@@ -378,46 +378,69 @@ No uses cifras que no estén en la tabla.
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code · Claude Opus 5.5 |
+| Técnica(s) de prompting | Descomposición o encadenamiento de prompts, contexto estructurado, restricciones |
+| Objetivo del prompt | Resolver las subpreguntas SP1 a SP4 una por una con `groupby()`, `agg()`, `pivot_table()` y `merge()`, encadenando sobre la tabla del planteamiento |
+| Evidencia del resultado | Sección «Momento 5. Análisis bivariado y por segmentos» de [`notebooks/analytical_report.ipynb`](notebooks/analytical_report.ipynb); sección 6.2 de [`reports/analytical_report.md`](reports/analytical_report.md); [`docs/ai_conversations/05_bivariate_analysis.md`](docs/ai_conversations/05_bivariate_analysis.md) |
 
 ```text
+Retomemos la tabla de subpreguntas SP1 a SP4 que definimos en el planteamiento. Vamos a resolverlas
+una por una con el DataFrame pedidos (1 fila por pedido) y con items (1 fila por artículo).
 
+Para cada subpregunta escribe una celda de código que:
+- SP1: cuente los pedidos por día (day_name) y hora (order_hour_of_day) con pivot_table y obtenga
+  la hora pico de cada día.
+- SP2: resuma n_items por time_slot e is_weekend con groupby().agg(count, mean, median, std).
+- SP3: calcule la tasa de recompra por customer_stage x time_slot y por days_since_prior_order.
+- SP4: calcule la tasa de recompra y la participación de cada departamento.
+
+Restricciones:
+- Usa solo los pedidos recurrentes con artículos para la recompra (en el primer pedido no hay recompra).
+- La tasa de un grupo debe ser artículos recomprados / artículos totales del grupo (suma de
+  n_reordered / suma de n_items), no el promedio de reorder_rate por pedido, para que coincida
+  con los indicadores de la actividad anterior.
+- Para unir items con pedidos usa merge con validate='m:1' y comprueba que no se pierdan filas.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Se compararon los resultados con los indicadores de la actividad anterior (`data_preparation.ipynb`). Coinciden exactamente (recompra de 36,9 %, 60,3 % y 77,1 % por etapa; 71,5 % en `dairy eggs`), lo que confirma la fórmula de la tasa. Al revisar el código antes de ejecutarlo se detectó que sumar columnas `Int16` con millones de artículos podía desbordarse, y se convirtieron a `Int64`. El `merge` con `validate='m:1'` conserva las 4.545.007 filas.
 
 **Prompt 2:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code · Claude Opus 5.5 |
+| Técnica(s) de prompting | Cadena de pensamiento (paso a paso), contexto estructurado, delimitadores, restricciones |
+| Objetivo del prompt | Interpretar paso a paso el efecto de los valores atípicos y las correlaciones de Pearson y Spearman con mis resultados reales |
+| Evidencia del resultado | Celdas «Valores atípicos en el tamaño de la canasta» y la interpretación de la figura 9 en el notebook; [`docs/ai_conversations/05_bivariate_analysis.md`](docs/ai_conversations/05_bivariate_analysis.md) |
 
 ```text
+Resultados reales de mi notebook:
 
+<atipicos>
+Límite superior (Q3 + 1,5 x IQR): 27.5 artículos
+Pedidos atípicos: 14,903 (3.3 % de los pedidos con artículos); pedido más grande: 127 artículos
+                                      con atípicos  sin atípicos
+media de artículos                    10.10         9.28
+mediana de artículos                  8.00          8.00
+diferencia fin de semana - entre semana 1.27        1.12
+</atipicos>
+
+<correlaciones>
+Correlación con reorder_rate (pedidos recurrentes): order_number 0.37, days_since_prior_order -0.19,
+order_hour_of_day -0.03, n_items -0.04
+Por cliente (140,514 clientes), pedidos históricos vs tasa de recompra: Pearson 0.38, Spearman 0.47
+</correlaciones>
+
+Razona paso a paso:
+1. ¿Los atípicos cambian la conclusión de que el fin de semana tiene canastas más grandes?
+   ¿Debo eliminarlos o conservarlos?
+2. ¿Qué significa que Spearman sea mayor que Pearson?
+3. ¿Qué correlaciones son relevantes y cuáles no (usa |r| < 0,1 como "sin relación")?
+Restricción: no afirmes causalidad y no uses cifras que no estén entre las etiquetas.
+Formato: un párrafo por punto.
 ```
 
-**Verificación y ajustes:**
-
-**Prompt 3:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
+**Verificación y ajustes:** Las cifras del prompt se copiaron de las salidas del notebook. Se comprobó que la conclusión de SP2 no depende de los atípicos: sin ellos la diferencia entre fin de semana y entre semana pasa de 1,27 a 1,12 artículos. Se conservaron los atípicos porque son compras reales. Se mantuvo la restricción de no afirmar causalidad: la interpretación aclara que correlación no implica causa.
 
 ---
 
@@ -684,46 +707,39 @@ No uses cifras que no estén en la tabla.
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code · Claude Opus 5.5 |
+| Técnica(s) de prompting | Delimitadores, contexto estructurado, restricciones, formato de salida |
+| Objetivo del prompt | Encontrar la causa del error `ModuleNotFoundError: No module named 'scipy'` al calcular la correlación de Spearman y corregirlo sin agregar dependencias |
+| Evidencia del resultado | Celda de la figura 9 (SP3) de [`notebooks/analytical_report.ipynb`](notebooks/analytical_report.ipynb), con un comentario que explica la corrección; [`docs/ai_conversations/11_debugging.md`](docs/ai_conversations/11_debugging.md) |
 
 ```text
+Al ejecutar el notebook completo con jupyter nbconvert --execute, la celda de correlación por
+cliente falla.
 
+Código de la celda:
+"""
+por_cliente = recurrentes.groupby('user_id').agg(
+    pedidos_historicos=('order_number', 'max'), tasa_recompra=('reorder_rate', 'mean'))
+pearson = por_cliente['pedidos_historicos'].corr(por_cliente['tasa_recompra'])
+spearman = por_cliente['pedidos_historicos'].corr(por_cliente['tasa_recompra'], method='spearman')
+"""
+
+Error (última parte del traceback):
+"""
+File ...\pandas\core\nanops.py:2040, in get_corr_func(method)
+   2039 elif method == "spearman":
+-> 2040     from scipy.stats import spearmanr
+ModuleNotFoundError: No module named 'scipy'
+"""
+
+Contexto: mi requirements.txt tiene pandas, pyarrow, matplotlib, jupyterlab e ipykernel. Antes, en
+una exploración, calculé DataFrame.corr(method='spearman') y no falló.
+
+Explica la causa del error y dame una corrección que no agregue dependencias nuevas.
+Formato: causa en 2 líneas, código corregido y una prueba mínima que demuestre que funciona.
 ```
 
-**Verificación y ajustes:**
-
-**Prompt 2:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
-
-**Prompt 3:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
+**Verificación y ajustes:** Se ejecutó la prueba mínima de la respuesta: `DataFrame.corr(method='spearman')` devuelve 0,8, igual que la correlación de Pearson de los rangos, y `Series.corr(method='spearman')` reproduce el error. Se decidió no instalar scipy para mantener `requirements.txt` mínimo. El notebook completo se volvió a ejecutar sin errores (Spearman 0,47 sobre 140.514 clientes).
 
 ---
 
