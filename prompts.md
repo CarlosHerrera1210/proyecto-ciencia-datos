@@ -508,46 +508,69 @@ Usa solo matplotlib.
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code · Claude Opus 5.5 |
+| Técnica(s) de prompting | Few-shot, delimitadores, formato de salida, restricciones |
+| Objetivo del prompt | Redactar las respuestas a SP1-SP4, la respuesta a la pregunta analítica, 5 hallazgos con evidencia e implicación y 5 recomendaciones, usando solo las cifras reales del notebook |
+| Evidencia del resultado | Sección «Hallazgos y recomendaciones» de [`notebooks/analytical_report.ipynb`](notebooks/analytical_report.ipynb); [`docs/ai_conversations/07_findings.md`](docs/ai_conversations/07_findings.md) |
 
 ```text
+Con los resultados reales del notebook vamos a redactar la sección final "Hallazgos y
+recomendaciones".
 
+<cifras>
+Pedidos: 478.952. Entre las 6 y las 17 h: 80,4 %. Hora pico: 10 h (40.578 pedidos). Madrugada: 1,8 %.
+Domingo 17,6 % (pico 15 h), lunes 17,2 % (pico 10 h). Fin de semana: 30,6 %.
+Canasta: media 10,1, mediana 8; entre semana 9,71, fin de semana 10,99; sin atípicos la
+diferencia es 1,12.
+Recompra en pedidos recurrentes: 63,1 %. Por etapa: 36,9 % (pedidos 2-4), 60,3 % (5-14), 77,1 % (15+).
+Por días desde el pedido anterior: 1 día 61,5 %, 7 días 69,6 %, 14 días 63,1 %, 30+ días 45,6 %.
+Pedidos a 7 días: 44.577. Correlación hora - recompra: -0,03. Spearman pedidos - recompra: 0,47.
+Departamentos: produce 29,2 % y dairy eggs 16,7 % de los artículos; recompra dairy eggs 71,5 %,
+beverages 69,8 %, produce 69,4 %, personal care 34,3 %.
+</cifras>
+
+Escribe cada hallazgo con este formato (ejemplo):
+"""
+1. **La recompra crece con la historia del cliente.** *Evidencia:* 36,9 % en los pedidos 2 a 4
+   y 77,1 % desde el pedido 15 (figura 7). *Implica:* los primeros pedidos son la etapa decisiva
+   para crear el hábito.
+"""
+
+Entrega:
+1. La respuesta a cada subpregunta SP1-SP4 en una o dos frases, citando la figura.
+2. La respuesta a la pregunta analítica en un párrafo.
+3. Exactamente 5 hallazgos con el formato del ejemplo.
+4. 5 recomendaciones accionables, cada una ligada a un hallazgo.
+5. Limitaciones y próximos pasos en viñetas.
+
+Restricciones: usa solo las cifras que están entre <cifras>; no afirmes causalidad; si necesitas
+una cifra que no está, dilo en lugar de inventarla.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** La respuesta siguió el formato del ejemplo (hallazgo, evidencia, implicación), y cada recomendación cita su hallazgo. Sin embargo, incluyó dos cifras que no estaban entre las etiquetas `<cifras>`: el 34,8 % de domingo y lunes y el 45,9 % de produce y dairy eggs, que calculó sumando porcentajes. Esto se revisó con el prompt 2.
 
 **Prompt 2:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code · Claude Opus 5.5 |
+| Técnica(s) de prompting | Autoverificación, restricciones, formato de salida |
+| Objetivo del prompt | Comprobar que cada cifra de los hallazgos tiene una salida del notebook que la respalde y recalcular las cifras compuestas sin redondeos intermedios |
+| Evidencia del resultado | Tabla `cifras_clave` de [`notebooks/analytical_report.ipynb`](notebooks/analytical_report.ipynb) (filas «Pedidos en domingo y lunes» y «Artículos de produce y dairy eggs»); corrección del 80,5 % en [`notebooks/data_preparation.ipynb`](notebooks/data_preparation.ipynb) |
 
 ```text
-
+Antes de dar la sección por terminada, verifica tu propia respuesta:
+1. Haz una lista de TODAS las cifras que aparecen en los hallazgos y las recomendaciones.
+2. Para cada una indica en qué salida del notebook está (celda y valor). Si no está en ninguna
+   salida, márcala como "NO VERIFICADA".
+3. Para las cifras que sean suma de otras, recalcúlalas con los datos sin redondear, no sumando
+   porcentajes ya redondeados.
+4. Revisa también si esas mismas cifras aparecen en el notebook de la EV07 (data_preparation.ipynb)
+   y si coinciden.
+Formato: tabla con cifra | dónde aparece | estado (verificada / no verificada / corregida).
 ```
 
-**Verificación y ajustes:**
-
-**Prompt 3:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
+**Verificación y ajustes:** Se agregaron las dos cifras compuestas a `cifras_clave` y se volvió a ejecutar el notebook. La salida dio 34,7 % (no 34,8 %), así que se corrigieron el hallazgo 1 y la interpretación de la figura 5. El 45,9 % se confirmó. La misma revisión encontró en la EV07 un 80,5 % que salía de sumar franjas ya redondeadas, y se corrigió a 80,4 %.
 
 ---
 
@@ -559,46 +582,64 @@ Usa solo matplotlib.
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code · Claude Opus 5.5 |
+| Técnica(s) de prompting | Rol, contexto estructurado, formato de salida, restricciones |
+| Objetivo del prompt | Estructurar el informe analítico con las 10 secciones de la guía para un lector no técnico, con un resumen ejecutivo de media página como máximo |
+| Evidencia del resultado | [`reports/analytical_report.md`](reports/analytical_report.md) y [`reports/analytical_report.pdf`](reports/analytical_report.pdf); [`docs/ai_conversations/08_report.md`](docs/ai_conversations/08_report.md) |
 
 ```text
+Actúa como un analista de datos que redacta informes para un gerente de operaciones que no es
+técnico.
 
+Contexto:
+- Proyecto: horario de compra y recompra en Instacart (EV09, análisis descriptivo).
+- Fuente de cifras y textos: la sección "Hallazgos y recomendaciones" y las interpretaciones de
+  las figuras 1 a 9 de notebooks/analytical_report.ipynb.
+- Figuras: reports/figures/*.png (9 figuras ya exportadas).
+
+Escribe reports/analytical_report.md con estas 10 secciones, en este orden:
+1. Portada (proyecto, aprendiz, ficha, código de la evidencia, fecha)
+2. Resumen ejecutivo
+3. Contexto y pregunta analítica (subpreguntas y tipo de análisis)
+4. Datos (fuente y confiabilidad, diccionario resumido, resumen de la limpieza)
+5. Metodología (incluido el uso de IA)
+6. Resultados (figuras numeradas, con título e interpretación)
+7. Respuesta a la pregunta y hallazgos
+8. Recomendaciones
+9. Limitaciones y próximos pasos
+10. Referencias (APA 7.ª)
+
+Restricciones:
+- El resumen ejecutivo no puede pasar de media página (unas 250 palabras) y debe decir la
+  pregunta, la respuesta y las 3 recomendaciones principales.
+- No agregues cifras que no estén en el notebook.
+- Cada figura debe tener número, título, la imagen y una interpretación de 2 a 4 frases.
+- Lenguaje claro, sin jerga estadística sin explicar.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Se comprobó que están las 10 secciones en el orden de la guía y que el resumen ejecutivo tiene 249 palabras y ocupa media página en el PDF. En el borrador, las figuras seguían el orden de las subpreguntas, pero las imágenes llevan en su título la numeración del notebook («Figura N.»). Por eso se reordenaron para que la figura N del informe sea la misma figura N del notebook. Se revisó en el PDF que la portada, las tablas y las listas se vean bien.
 
 **Prompt 2:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code · Claude Opus 5.5 |
+| Técnica(s) de prompting | Autoverificación, formato de salida, restricciones |
+| Objetivo del prompt | Verificar que cada referencia existe y está en formato APA 7.ª, reemplazando las que no se puedan comprobar |
+| Evidencia del resultado | Sección 10 «Referencias» de [`reports/analytical_report.md`](reports/analytical_report.md); [`docs/ai_conversations/08_report.md`](docs/ai_conversations/08_report.md) |
 
 ```text
-
+Revisa la lista de referencias del informe. Para cada referencia:
+1. Comprueba que el DOI o la URL responden (no basta con que "parezcan" correctos).
+2. Comprueba que el autor, el año y el título coinciden con lo que muestra la fuente.
+3. Revisa el formato APA 7.ª: orden alfabético, cursivas en el título de la obra, DOI como
+   https://doi.org/...
+Si una referencia no se puede verificar, quítala o reemplázala por una fuente verificable.
+No inventes datos de publicación.
+Formato: tabla con referencia | cómo se verificó | resultado | acción.
 ```
 
-**Verificación y ajustes:**
-
-**Prompt 3:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
+**Verificación y ajustes:** Se consultaron los DOI y las URL. Las páginas de McKinney (2010) y Hunter (2007) se cotejaron con los metadatos de Crossref. La URL de Kaggle propuesta por la IA respondió 404, así que se quitó y se reemplazó por la publicación original de Instacart (Stanley, 2017). Su autor, título y fecha se leyeron de la propia página, en su copia de Internet Archive. Se descartó citar el blog de APA sobre ChatGPT porque no se pudieron leer su autor ni su fecha.
 
 ---
 

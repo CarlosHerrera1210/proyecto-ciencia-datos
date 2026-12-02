@@ -13,4 +13,6 @@ Esta carpeta guarda las conversaciones completas con el asistente de IA, organiz
 | `04_univariate_analysis.md` | 4. Análisis univariado |
 | `05_bivariate_analysis.md` | 5. Análisis bivariado y por segmentos |
 | `06_visualization.md` | 6. Visualización de datos |
+| `07_findings.md` | 7. Hallazgos, respuesta a la pregunta y recomendaciones |
+| `08_report.md` | 8. Informe analítico |
 | `11_debugging.md` | 11. Depuración y corrección de errores |
