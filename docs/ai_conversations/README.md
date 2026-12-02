@@ -7,3 +7,6 @@ Esta carpeta guarda las conversaciones completas con el asistente de IA, organiz
 | Archivo | Apartado de la bitácora |
 |---|---|
 | `00_prompt_practice.md` | Momento 1: práctica zero-shot frente a prompt estructurado |
+| `01_planning.md` | 1. Planteamiento: pregunta analítica y subpreguntas |
+| `02_data_dictionary.md` | 2. Diccionario de datos y verificación del dataset |
+| `03_data_loading.md` | 3. Carga y validación de los datos |

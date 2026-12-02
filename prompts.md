@@ -28,6 +28,8 @@
 | URL del repositorio | https://github.com/CarlosHerrera1210/proyecto-ciencia-datos |
 | Asistentes de IA usados (nombre y versión o modelo) | Claude Code (modelo Claude Opus 5.5), extensión de VS Code |
 
+> **Cómo se trabajó con la IA.** Los prompts se redactaron con las técnicas del material «Fundamentos de Prompt Engineering» y se ejecutaron en Claude Code (Claude Opus 5.5) dentro de VS Code, con acceso al repositorio del proyecto. Las conversaciones completas de cada apartado (prompt, respuesta y verificación) están en [`docs/ai_conversations/`](docs/ai_conversations/). El dataset de Instacart es público y no contiene datos personales.
+
 ---
 
 ## Índice
@@ -92,72 +94,70 @@ Pega aquí el prompt completo, tal como lo escribiste.
 
 *Usa la IA para revisar la pregunta analítica de la EV02 y dividirla en 3 a 5 subpreguntas que se puedan responder con tu dataset.*
 
-> **Ejemplo de registro (bórralo y reemplázalo por el tuyo)**
->
-> | Campo | Registro |
-> |---|---|
-> | Herramienta y versión | Claude (Sonnet) |
-> | Técnica(s) de prompting | Rol, contexto estructurado, formato de salida, restricciones |
-> | Objetivo del prompt | Dividir la pregunta analítica en subpreguntas medibles con mis columnas |
-> | Evidencia del resultado | Sección 3 de `reports/analytical_report.md`, commit `a1b2c3d` |
->
-> ```text
-> Actúa como analista de datos senior. Mi proyecto analiza la deserción escolar en Colombia.
-> Pregunta analítica: ¿Qué factores se asocian con la tasa de deserción en educación media
-> por departamento entre 2018 y 2023?
-> Mi dataset tiene estas columnas: departamento (texto), anio (entero), tasa_desercion (decimal),
-> matricula_total (entero), zona (urbana/rural), cobertura_neta (decimal).
-> Propón entre 3 y 5 subpreguntas que se puedan responder SOLO con estas columnas.
-> Para cada una indica: las columnas que usa, la operación de Pandas sugerida y el tipo de gráfico.
-> Responde en una tabla.
-> ```
->
-> **Verificación y ajustes:** descarté una subpregunta sobre ingresos de los hogares porque esa columna no existe en mi dataset. Cambié el gráfico sugerido para la evolución anual de barras a líneas, según la tabla de la EV08.
-
 **Prompt 1:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code · Claude Opus 5.5 |
+| Técnica(s) de prompting | Rol, contexto estructurado, restricciones, formato de salida, delimitadores |
+| Objetivo del prompt | Dividir la pregunta analítica en 3 a 5 subpreguntas que se puedan responder solo con mis columnas, y definir el tipo de análisis |
+| Evidencia del resultado | Sección «Momento 2. Planteamiento» de [`notebooks/analytical_report.ipynb`](notebooks/analytical_report.ipynb); sección 3 de [`reports/analytical_report.md`](reports/analytical_report.md); conversación en [`docs/ai_conversations/01_planning.md`](docs/ai_conversations/01_planning.md) |
 
 ```text
+<rol>
+Actúa como analista de datos senior que asesora proyectos de ciencia de datos de aprendices del SENA.
+</rol>
 
+<contexto>
+Proyecto: horario de compra y recompra en Instacart.
+Pregunta analítica (EV02): ¿Qué patrones descriptivos se observan en los pedidos y artículos de
+Instacart, en particular en el horario de compra y la recompra de productos?
+Dataset procesado (data/processed/):
+- orders_consolidated.parquet (1 fila por pedido): order_id, user_id, order_number, order_dow,
+  order_hour_of_day, days_since_prior_order, is_first_order, day_name, time_slot, is_weekend,
+  customer_stage, prior_interval, n_items, n_reordered, n_departments, reorder_rate, has_items.
+- order_items.parquet (1 fila por artículo): order_id, product_id, canonical_product_id,
+  add_to_cart_order, reordered, aisle, department.
+- products.parquet: product_id, product_name, aisle_id, department_id, canonical_product_id, aisle, department.
+</contexto>
+
+<instruccion>
+Divide la pregunta analítica en 3 a 5 subpreguntas que se puedan responder SOLO con estas columnas,
+e indica el tipo de análisis (descriptivo, diagnóstico, predictivo o prescriptivo).
+</instruccion>
+
+<restricciones>
+- No uses columnas que no estén en la lista.
+- No propongas análisis que repitan los laboratorios o retos de Instacart del curso
+  (por ejemplo, el top 20 de productos o el primer producto añadido al carrito).
+</restricciones>
+
+<formato>
+Una tabla con las columnas: Subpregunta | Variables | Operación de Pandas | Gráfica sugerida.
+Debajo, una línea con el tipo de análisis y su justificación.
+</formato>
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Comprobé que todas las variables propuestas existen en `orders_consolidated.parquet` y `order_items.parquet`. Revisé que ninguna subpregunta repitiera los retos de Instacart del curso (top de productos, primer artículo del carrito). La primera versión tenía 5 subpreguntas y la refiné con el prompt 2.
 
 **Prompt 2:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code · Claude Opus 5.5 |
+| Técnica(s) de prompting | Autoverificación o crítica, refinamiento iterativo |
+| Objetivo del prompt | Hacer que la IA revisara su propia propuesta: solapamientos, nombres de columnas y gráficas adecuadas a cada tipo de variable |
+| Evidencia del resultado | Tabla SP1-SP4 del notebook (sección «Momento 2. Planteamiento»); [`docs/ai_conversations/01_planning.md`](docs/ai_conversations/01_planning.md) |
 
 ```text
-
+Revisa tu tabla de subpreguntas con estos criterios y corrígela:
+1. ¿Alguna subpregunta se solapa con otra y podría unirse?
+2. ¿Cada variable existe exactamente con ese nombre en las columnas que te di?
+3. ¿Alguna gráfica no corresponde al tipo de variable (cuantitativa o cualitativa)?
+Devuelve la tabla final con un máximo de 4 subpreguntas y una lista de los cambios que hiciste.
 ```
 
-**Verificación y ajustes:**
-
-**Prompt 3:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
+**Verificación y ajustes:** Acepté unir las subpreguntas 3 (recompra) y 4 (hora y recompra), porque responden la misma parte de la pregunta; la correlación con la hora quedó como evidencia dentro de SP3. Acepté añadir el histograma de `n_items`. El resultado final son 4 subpreguntas.
 
 ---
 
@@ -169,46 +169,68 @@ Pega aquí el prompt completo, tal como lo escribiste.
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code · Claude Opus 5.5 |
+| Técnica(s) de prompting | Few-shot, contexto estructurado, formato de salida, delimitadores |
+| Objetivo del prompt | Construir el diccionario de datos (variable, descripción, tipo en Pandas, tipo estadístico y unidad) de las tres tablas procesadas |
+| Evidencia del resultado | Celda «Diccionario de datos» de [`notebooks/analytical_report.ipynb`](notebooks/analytical_report.ipynb); sección 4 de [`reports/analytical_report.md`](reports/analytical_report.md); [`docs/ai_conversations/02_data_dictionary.md`](docs/ai_conversations/02_data_dictionary.md) |
 
 ```text
+Construye el diccionario de datos de mis tres tablas procesadas. Sigue exactamente el formato
+de los dos ejemplos.
 
+### Ejemplos
+tabla: pedidos | variable: order_hour_of_day | descripción: Hora del día en que se hizo el pedido
+| tipo_pandas: int8 | tipo_estadístico: discreta | unidad: horas (0-23)
+tabla: pedidos | variable: time_slot | descripción: Franja horaria: madrugada, mañana, tarde o noche
+| tipo_pandas: category | tipo_estadístico: ordinal | unidad: —
+
+### Tipos reales (salida de df.dtypes)
+pedidos: order_id int32, user_id int32, order_number int16, order_dow int8, order_hour_of_day int8,
+days_since_prior_order Int8, is_first_order bool, day_name category, time_slot category,
+is_weekend bool, customer_stage category, prior_interval category, n_items Int16,
+n_reordered Int16, n_departments Int8, reorder_rate float64, has_items bool
+items: order_id int32, product_id int32, add_to_cart_order Int8, reordered bool, department category
+productos: product_id int32, product_name str, aisle_id int16, department_id int8,
+canonical_product_id int32, aisle category, department category
+###
+
+Reglas: el tipo estadístico es nominal, ordinal, discreta o continua. Los identificadores son
+nominales. Usa el tipo de Pandas tal como aparece en la salida, sin cambiarlo.
+Formato de salida: una lista de tuplas de Python (tabla, variable, descripción, tipo_pandas,
+tipo_estadístico, unidad), lista para pegar en el notebook.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Le di a la IA la salida real de `df.dtypes` para que no inventara tipos. El notebook compara el diccionario con `df.dtypes` mediante `assert`, y pasó en las 29 variables. Revisé las clasificaciones dudosas: `order_dow` es ordinal (codificada) y `order_hour_of_day` es discreta. Confirmé que `product_name` es `str` (pandas 3), no `object`.
 
 **Prompt 2:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code · Claude Opus 5.5 |
+| Técnica(s) de prompting | Autoverificación o crítica, contexto estructurado, delimitadores, formato de salida |
+| Objetivo del prompt | Comprobar con código que las 7 acciones de limpieza propuestas en la EV05 quedaron aplicadas en los datos procesados |
+| Evidencia del resultado | Celda «Acciones de limpieza propuestas en la EV05» del notebook; [`docs/ai_conversations/02_data_dictionary.md`](docs/ai_conversations/02_data_dictionary.md) |
 
 ```text
+En la EV05 propuse estas acciones de limpieza para mis datos:
 
+<acciones_ev05>
+1. Eliminar las 15 filas duplicadas de instacart_orders.
+2. Mantener los nulos de days_since_prior_order como "primer pedido".
+3. Convertir add_to_cart_order y days_since_prior_order a enteros con nulos.
+4. Documentar el límite de 64 posiciones en el carrito.
+5. Reemplazar los product_name nulos y tratar la categoría missing como "sin clasificar".
+6. Normalizar product_name (minúsculas, sin espacios extra).
+7. Cargar order_products solo con las columnas necesarias.
+</acciones_ev05>
+
+Para cada acción, escribe una comprobación en Pandas que devuelva True si está aplicada en los
+datos procesados (pedidos, items, productos). No modifiques datos: solo comprueba.
+Formato: un DataFrame con las columnas accion y aplicada, y un assert final que falle si alguna
+acción queda pendiente.
 ```
 
-**Verificación y ajustes:**
-
-**Prompt 3:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
+**Verificación y ajustes:** Ejecuté la celda: las 7 comprobaciones devuelven `True` y el `assert` final pasa, así que no quedaron problemas pendientes de la EV05. Revisé que cada comprobación use columnas que sí se cargan (por ejemplo, la acción 5 usa `department` de `productos`, porque `items` no tiene `aisle`).
 
 ---
 
@@ -220,46 +242,62 @@ Pega aquí el prompt completo, tal como lo escribiste.
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code · Claude Opus 5.5 |
+| Técnica(s) de prompting | Rol, contexto estructurado, restricciones, formato de salida |
+| Objetivo del prompt | Generar la celda que importa las librerías y carga los tres archivos procesados con rutas relativas |
+| Evidencia del resultado | Primera celda de código de «Momento 3. Carga y validación de los datos» en [`notebooks/analytical_report.ipynb`](notebooks/analytical_report.ipynb); [`docs/ai_conversations/03_data_loading.md`](docs/ai_conversations/03_data_loading.md) |
 
 ```text
+<rol>
+Eres un desarrollador Python que escribe notebooks reproducibles para proyectos de datos.
+</rol>
 
+<contexto>
+Estructura del proyecto:
+proyecto-ciencia-datos/
+├── data/processed/orders_consolidated.parquet, order_items.parquet, products.parquet
+├── notebooks/analytical_report.ipynb
+└── reports/figures/
+</contexto>
+
+<instruccion>
+Escribe la primera celda de código del notebook: importa pandas, numpy y matplotlib, define las
+rutas y carga los tres archivos.
+</instruccion>
+
+<restricciones>
+- Usa rutas relativas con pathlib que funcionen si el notebook se ejecuta desde notebooks/ o desde
+  la raíz del proyecto. Nada de rutas absolutas como C:\Users\...
+- De order_items carga solo: order_id, product_id, add_to_cart_order, reordered, department.
+- Crea reports/figures/ si no existe.
+- Configura un estilo de gráficas común (tamaño, cuadrícula suave, sin bordes superior y derecho).
+</restricciones>
+
+<formato>
+Un único bloque de código comentado que termine imprimiendo filas y columnas de cada tabla.
+</formato>
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Ejecuté el notebook desde `notebooks/` con `jupyter nbconvert --execute`. Cargó 478.952 pedidos, 4.545.007 artículos (5 columnas) y 49.694 productos. Comprobé que el notebook guardado no tiene rutas absolutas con mi usuario de Windows.
 
 **Prompt 2:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code · Claude Opus 5.5 |
+| Técnica(s) de prompting | Encadenamiento de prompts, restricciones, formato de salida |
+| Objetivo del prompt | Validar con shape, dtypes, info() y assert que la carga coincide con el diccionario de datos |
+| Evidencia del resultado | Celda «Validación de la carga» del notebook; [`docs/ai_conversations/03_data_loading.md`](docs/ai_conversations/03_data_loading.md) |
 
 ```text
-
+Con el DataFrame diccionario que construimos antes (columnas tabla, variable, tipo_pandas), escribe
+la celda de validación: para pedidos, items y productos muestra shape e info(), y comprueba con
+assert que el orden de las columnas y los tipos de df.dtypes coincidan con el diccionario.
+Si algo no coincide, el mensaje del assert debe decir qué tabla y qué columnas fallan.
+No uses bucles anidados.
 ```
 
-**Verificación y ajustes:**
-
-**Prompt 3:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
+**Verificación y ajustes:** Los `assert` pasaron en las tres tablas. Para comprobar que sí detectan errores, cambié a propósito el tipo esperado de `order_hour_of_day` a `int16` y el `assert` falló. El mensaje solo mostraba el tipo obtenido, así que lo mejoré para que muestre los dos: `{'order_hour_of_day': 'obtenido int8, esperado int16'}`.
 
 ---
 
