@@ -452,46 +452,51 @@ Formato: un párrafo por punto.
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code · Claude Opus 5.5 |
+| Técnica(s) de prompting | Generación de alternativas, cadena de pensamiento (paso a paso), contexto estructurado |
+| Objetivo del prompt | Comparar 3 formas de visualizar los pedidos por día y hora y elegir la más adecuada a los tipos de variable |
+| Evidencia del resultado | Figura 5 [`reports/figures/orders_heatmap_day_hour.png`](reports/figures/orders_heatmap_day_hour.png); celda SP1 de [`notebooks/analytical_report.ipynb`](notebooks/analytical_report.ipynb); [`docs/ai_conversations/06_visualization.md`](docs/ai_conversations/06_visualization.md) |
 
 ```text
+Quiero mostrar en una sola figura cómo se reparten 478.952 pedidos por día de la semana (7 categorías
+ordinales, day_name) y por hora del día (24 valores, order_hour_of_day).
 
+Propón 3 formas distintas de visualizarlo. Para cada una explica paso a paso:
+1. qué tipo de gráfica es y qué variables pone en cada eje;
+2. qué se ve bien y qué se pierde;
+3. si es adecuada según el tipo de variable (ordinal x discreta).
+Al final recomienda una y justifica la elección en 2 líneas.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Se compararon las 3 alternativas propuestas (barras agrupadas, 7 líneas y mapa de calor) y se eligió el mapa de calor, porque las barras agrupadas sumaban 168 barras y las líneas se superponían. Como el mapa de calor no muestra valores exactos, se complementó con la tabla `resumen_dia` (pedidos, porcentaje y hora pico de cada día).
 
 **Prompt 2:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code · Claude Opus 5.5 |
+| Técnica(s) de prompting | Refinamiento iterativo, restricciones, formato de salida |
+| Objetivo del prompt | Aplicar a todas las figuras los requisitos de la guía: título numerado, ejes con unidad, leyenda y exportación con nombres en inglés |
+| Evidencia del resultado | Carpeta [`reports/figures/`](reports/figures/) (9 figuras) y celda «Figuras exportadas» del notebook; [`docs/ai_conversations/06_visualization.md`](docs/ai_conversations/06_visualization.md) |
 
 ```text
-
+Bien, usemos el mapa de calor. Ahora ajusta TODAS las figuras del notebook a estas reglas:
+- Título en español numerado: "Figura N. ...".
+- Ejes con etiqueta y unidad entre paréntesis, por ejemplo "Artículos por pedido (unidades)" o
+  "Pedidos (miles)".
+- Leyenda solo cuando haya más de una serie o líneas de referencia.
+- Guarda cada figura con plt.savefig() en reports/figures/ con un nombre en inglés
+  (por ejemplo orders_by_hour.png), dpi=150 y bbox_inches='tight', mediante una función
+  guardar_figura(fig, archivo, tipo) que además registre el tipo de gráfica.
+- En el histograma de días desde el pedido anterior resalta las barras de 7 y 30 días.
+- En el diagrama de caja usa dos colores (entre semana y fin de semana) y oculta los atípicos,
+  porque se analizan aparte.
+- En la dispersión dibuja una muestra de 5.000 clientes con random_state=42 y superpone la curva
+  de promedios.
+Usa solo matplotlib.
 ```
 
-**Verificación y ajustes:**
-
-**Prompt 3:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
+**Verificación y ajustes:** Se abrieron las 9 imágenes para revisar el título, los ejes con unidad, la leyenda y que no hubiera texto superpuesto. Se comprobó que cada gráfica corresponde al tipo de variable, según la tabla de la EV08. La celda «Figuras exportadas» comprueba con `assert` que hay 9 figuras de 8 tipos (la guía pide como mínimo 5 de 3 tipos).
 
 ---
 

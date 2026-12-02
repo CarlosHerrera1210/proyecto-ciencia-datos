@@ -12,4 +12,5 @@ Esta carpeta guarda las conversaciones completas con el asistente de IA, organiz
 | `03_data_loading.md` | 3. Carga y validación de los datos |
 | `04_univariate_analysis.md` | 4. Análisis univariado |
 | `05_bivariate_analysis.md` | 5. Análisis bivariado y por segmentos |
+| `06_visualization.md` | 6. Visualización de datos |
 | `11_debugging.md` | 11. Depuración y corrección de errores |
