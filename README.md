@@ -2,7 +2,8 @@
 
 **Aprendiz:** Carlos Eduardo Herrera Sibaja  
 **Programa:** Análisis y Desarrollo de Software  
-**Última actualización:** 24/11/2026
+**Ficha:** 3223873  
+**Última actualización:** 02/12/2026
 
 ## Propósito
 
@@ -12,14 +13,37 @@ Analizar los pedidos de Instacart para describir cuándo compran los clientes y 
 |---|---|---|
 | 1. Diagnóstico de calidad | GA1-220501094-01-AA1-EV04 | `notebooks/data_quality.ipynb` y `reports/data_quality.md` |
 | 2. Preparación, limpieza y estructuración | GA1-220501094-01-AA1-EV07 | `notebooks/data_preparation.ipynb` y `data/processed/` |
+| 3. Análisis e informe con apoyo de IA | GA1-220501094-01-AA1-EV09 | `notebooks/analytical_report.ipynb`, `reports/analytical_report.md` y `.pdf`, y [`prompts.md`](prompts.md) |
 
 ## Pregunta analítica del proyecto
 
 ¿Qué patrones descriptivos se observan en los pedidos y artículos de Instacart, en particular en el horario de compra y la recompra de productos?
 
+## Resultados principales
+
+**Respuesta a la pregunta.** La compra es diurna y estable: el 80,4 % de los pedidos se hace entre las 6 y las 17 h, con el pico a las 10 h y más volumen el domingo por la tarde y el lunes por la mañana. La recompra es la norma: el 63,1 % de los artículos de los pedidos recurrentes ya se había comprado antes. No depende de la hora (correlación de −0,03), sino de:
+- la historia del cliente: 36,9 % en los pedidos 2 a 4 y 77,1 % desde el pedido 15;
+- el ritmo de compra: 69,6 % a los 7 días y 45,6 % a los 30 días o más;
+- el tipo de producto: los frescos y los lácteos tienen la recompra más alta.
+
+![Figura 5. Pedidos por día de la semana y hora](reports/figures/orders_heatmap_day_hour.png)
+
+![Figura 7. Tasa de recompra por etapa del cliente y franja horaria](reports/figures/reorder_rate_by_stage_and_slot.png)
+
+**Recomendaciones:**
+1. Reforzar la capacidad de preparación y entrega entre las 9 y las 16 h, sobre todo el domingo y el lunes.
+2. Acompañar a los clientes en sus pedidos 2 a 4, cuando se forma el hábito de recompra.
+3. Enviar recordatorios a los 6-7 días del último pedido y activar campañas de reactivación cuando un cliente supera los 30 días sin comprar.
+
+El análisis completo, con las 9 figuras, los hallazgos y las limitaciones, está en el informe [`reports/analytical_report.md`](reports/analytical_report.md) ([PDF](reports/analytical_report.pdf)).
+
+## Uso de inteligencia artificial
+
+El proyecto se desarrolló con el apoyo de Claude Code (modelo Claude Opus 5.5). La bitácora [`prompts.md`](prompts.md) registra los prompts de los 11 apartados, las técnicas de prompting usadas, la verificación de cada respuesta, los errores de la IA que se detectaron y la reflexión final. Las conversaciones completas están en [`docs/ai_conversations/`](docs/ai_conversations/).
+
 ## Fuentes de datos
 
-Son cinco archivos CSV de Instacart, separados por `;`:
+Son cinco archivos CSV de Instacart, separados por `;`. Provienen de la publicación abierta de pedidos de Instacart de 2017 (Stanley, J., *3 million Instacart orders, open sourced*, https://tech.instacart.com/3-million-instacart-orders-open-sourced-d40d29ead6f2), en la copia entregada en el curso:
 
 | Archivo | Contenido | Relaciones principales |
 |---|---|---|
@@ -36,6 +60,7 @@ Los CSV originales se guardan localmente en `data/raw/` y no se versionan por su
 ```text
 proyecto-ciencia-datos/
 ├── README.md
+├── prompts.md                        # Bitácora de prompts y reflexión sobre el uso de IA
 ├── .gitignore
 ├── requirements.txt
 ├── data/
@@ -43,9 +68,14 @@ proyecto-ciencia-datos/
 │   └── processed/                    # Datasets limpios y estructurados (versionados)
 ├── notebooks/
 │   ├── data_quality.ipynb            # Etapa 1: diagnóstico de calidad
-│   └── data_preparation.ipynb        # Etapa 2: limpieza, análisis y estructuración
+│   ├── data_preparation.ipynb        # Etapa 2: limpieza, análisis y estructuración
+│   └── analytical_report.ipynb       # Etapa 3: análisis, figuras y hallazgos
+├── docs/
+│   └── ai_conversations/             # Conversaciones con la IA por apartado
 └── reports/
-    └── data_quality.md               # Informe del diagnóstico de calidad
+    ├── data_quality.md               # Informe del diagnóstico de calidad
+    ├── analytical_report.md          # Informe analítico (también en .pdf)
+    └── figures/                      # Figuras del informe (PNG)
 ```
 
 ## Preparar y ejecutar
@@ -70,12 +100,14 @@ Con los cinco CSV en `data/raw/`, abra los notebooks en este orden, seleccione e
 
 1. `notebooks/data_quality.ipynb`: menos de 1 minuto.
 2. `notebooks/data_preparation.ipynb`: unos 3 minutos. Vuelve a generar todos los archivos de `data/processed/`.
+3. `notebooks/analytical_report.ipynb`: menos de 1 minuto. Solo necesita `data/processed/`, que está versionado, así que puede ejecutarse sin los CSV originales. Vuelve a generar las figuras de `reports/figures/`.
 
 Para ejecutarlos sin abrir Jupyter:
 
 ```bash
 jupyter nbconvert --to notebook --execute --inplace notebooks/data_quality.ipynb
 jupyter nbconvert --to notebook --execute --inplace notebooks/data_preparation.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/analytical_report.ipynb
 ```
 
 ## Dependencias
@@ -84,6 +116,7 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/data_preparation.i
 |---|---|
 | `pandas` | Carga, limpieza, análisis y combinación de datos (probado con 3.1.1) |
 | `pyarrow` | Lectura y escritura de archivos Parquet (probado con 26.0.1) |
+| `matplotlib` | Figuras del informe analítico (probado con 3.11.2) |
 | `jupyterlab` | Entorno para abrir y ejecutar los notebooks |
 | `ipykernel` | Kernel de Python del entorno virtual |
 
@@ -175,10 +208,11 @@ orders = pd.read_parquet('data/processed/orders_consolidated.parquet')
 
 ### Enfoque propio
 
-Este proyecto no repite los laboratorios ni los retos de Instacart del curso: no usa histogramas, listas de los 20 productos más pedidos ni relleno con valores centinela. Analiza la pregunta del proyecto mediante franjas horarias, etapas del cliente, intervalos de compra y recompra por departamento.
+Este proyecto no repite los laboratorios ni los retos de Instacart del curso: no usa listas de los 20 productos más pedidos, el análisis del primer artículo del carrito ni relleno con valores centinela. Analiza la pregunta del proyecto mediante franjas horarias, etapas del cliente, intervalos de compra y recompra por departamento.
 
 ## Flujo de trabajo en Git
 
-- `main`: versión entregada en la etapa 1.
+- `main`: versión estable entregada. La etiqueta `v1.0.0` marca la entrega final del proyecto (EV09).
 - `develop`: rama de integración de las actividades.
 - `feature/project-data-preparation`: desarrollo de la etapa 2, fusionado en `develop`.
+- `feature/analytical-report`: desarrollo de la etapa 3, fusionado en `develop` y después en `main`.
