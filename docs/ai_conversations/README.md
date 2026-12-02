@@ -15,4 +15,6 @@ Esta carpeta guarda las conversaciones completas con el asistente de IA, organiz
 | `06_visualization.md` | 6. Visualización de datos |
 | `07_findings.md` | 7. Hallazgos, respuesta a la pregunta y recomendaciones |
 | `08_report.md` | 8. Informe analítico |
+| `09_versioning.md` | 9. Versionamiento y documentación del repositorio |
+| `10_presentation.md` | 10. Sustentación |
 | `11_debugging.md` | 11. Depuración y corrección de errores |

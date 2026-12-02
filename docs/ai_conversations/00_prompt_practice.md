@@ -74,12 +74,12 @@ print(medias.round(2))
 
 | Criterio | Prompt A (zero-shot) | Prompt B (estructurado) |
 |---|---|---|
-| Usa mis archivos y columnas reales | No: inventa `archivo.csv` y `columna` | Sí |
+| Usa los archivos y columnas reales del proyecto | No: inventa `archivo.csv` y `columna` | Sí |
 | Formato del archivo | Supone CSV | Parquet, con ruta relativa correcta |
 | Trata los nulos | No lo menciona | Explica que `mean()` los excluye |
 | Eficiencia | Lee todo el archivo | Lee solo 2 columnas |
 | Se puede ejecutar sin cambios | No | Sí |
 
-**Verificación:** ejecuté el código del prompt B con el entorno del proyecto. Devuelve una media de 10,1 artículos por pedido, igual que el indicador del notebook `data_preparation.ipynb`, y de 11,1 días desde el pedido anterior.
+**Verificación:** se ejecutó el código del prompt B con el entorno del proyecto. Devuelve una media de 10,1 artículos por pedido, igual que el indicador del notebook `data_preparation.ipynb`, y de 11,1 días desde el pedido anterior.
 
 **Conclusión:** el contexto (nombres y tipos de las columnas) y las restricciones evitan que la IA invente datos, y el formato de salida hace que la respuesta se pueda revisar fácilmente.

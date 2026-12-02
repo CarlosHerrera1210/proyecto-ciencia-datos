@@ -55,8 +55,8 @@ No uses bucles anidados.
 
 ## Verificación y ajustes
 
-- Ejecuté la celda desde `notebooks/` con `jupyter nbconvert --execute`. Cargó 478.952 pedidos, 4.545.007 artículos con 5 columnas y 49.694 productos.
-- Los `assert` contra el diccionario pasaron en las tres tablas. Para comprobar que de verdad detectan errores, cambié a propósito el tipo esperado de `order_hour_of_day` a `int16`. El `assert` falló con `pedidos: tipos distintos al diccionario: {'order_hour_of_day': 'int8'}`.
-- Ese mensaje solo mostraba el tipo obtenido, no el esperado. Pedí el ajuste y ahora muestra los dos: `{'order_hour_of_day': 'obtenido int8, esperado int16'}`.
-- Revisé que el notebook guardado no contenga rutas con mi usuario de Windows.
+- Se ejecutó la celda desde `notebooks/` con `jupyter nbconvert --execute`. Cargó 478.952 pedidos, 4.545.007 artículos con 5 columnas y 49.694 productos.
+- Los `assert` contra el diccionario pasaron en las tres tablas. Para comprobar que de verdad detectan errores, se cambió a propósito el tipo esperado de `order_hour_of_day` a `int16`. El `assert` falló con `pedidos: tipos distintos al diccionario: {'order_hour_of_day': 'int8'}`.
+- Ese mensaje solo mostraba el tipo obtenido, no el esperado. Se pidió el ajuste y ahora muestra los dos: `{'order_hour_of_day': 'obtenido int8, esperado int16'}`.
+- Se revisó que el notebook guardado no contenga rutas absolutas con el usuario de Windows.
 - **Evidencia:** sección "Momento 3. Carga y validación de los datos" de `notebooks/analytical_report.ipynb`.

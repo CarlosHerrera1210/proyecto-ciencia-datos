@@ -76,7 +76,7 @@ La tabla final, con las subpreguntas SP1 a SP4, es la del notebook.
 
 ## Verificación y ajustes
 
-- Comprobé en `orders_consolidated.parquet` y `order_items.parquet` que todas las columnas de la tabla existen. Lo confirma el `assert` contra el diccionario de la celda "Validación de la carga".
-- Acepté unir las subpreguntas 3 y 4: así la respuesta sobre la recompra queda en un solo lugar y la correlación con la hora sirve de evidencia dentro de SP3.
-- Revisé que ninguna subpregunta sea un top de productos ni el análisis del primer artículo del carrito, que son parte de los retos de Instacart del curso.
+- Se comprobó en `orders_consolidated.parquet` y `order_items.parquet` que todas las columnas de la tabla existen. Lo confirma el `assert` contra el diccionario de la celda "Validación de la carga".
+- Se aceptó unir las subpreguntas 3 y 4: así la respuesta sobre la recompra queda en un solo lugar y la correlación con la hora sirve de evidencia dentro de SP3.
+- Se revisó que ninguna subpregunta sea un top de productos ni el análisis del primer artículo del carrito, que son parte de los retos de Instacart del curso.
 - **Evidencia:** sección "Momento 2. Planteamiento" de `notebooks/analytical_report.ipynb` y sección 3 de `reports/analytical_report.md`.

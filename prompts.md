@@ -138,7 +138,7 @@ Debajo, una línea con el tipo de análisis y su justificación.
 </formato>
 ```
 
-**Verificación y ajustes:** Comprobé que todas las variables propuestas existen en `orders_consolidated.parquet` y `order_items.parquet`. Revisé que ninguna subpregunta repitiera los retos de Instacart del curso (top de productos, primer artículo del carrito). La primera versión tenía 5 subpreguntas y la refiné con el prompt 2.
+**Verificación y ajustes:** Se comprobó que todas las variables propuestas existen en `orders_consolidated.parquet` y `order_items.parquet`, y que ninguna subpregunta repite los retos de Instacart del curso (top de productos, primer artículo del carrito). La primera versión tenía 5 subpreguntas y se refinó con el prompt 2.
 
 **Prompt 2:**
 
@@ -157,7 +157,7 @@ Revisa tu tabla de subpreguntas con estos criterios y corrígela:
 Devuelve la tabla final con un máximo de 4 subpreguntas y una lista de los cambios que hiciste.
 ```
 
-**Verificación y ajustes:** Acepté unir las subpreguntas 3 (recompra) y 4 (hora y recompra), porque responden la misma parte de la pregunta; la correlación con la hora quedó como evidencia dentro de SP3. Acepté añadir el histograma de `n_items`. El resultado final son 4 subpreguntas.
+**Verificación y ajustes:** Se aceptó unir las subpreguntas 3 (recompra) y 4 (hora y recompra), porque responden la misma parte de la pregunta; la correlación con la hora quedó como evidencia dentro de SP3. También se aceptó añadir el histograma de `n_items`. El resultado final son 4 subpreguntas.
 
 ---
 
@@ -200,7 +200,7 @@ Formato de salida: una lista de tuplas de Python (tabla, variable, descripción,
 tipo_estadístico, unidad), lista para pegar en el notebook.
 ```
 
-**Verificación y ajustes:** Le di a la IA la salida real de `df.dtypes` para que no inventara tipos. El notebook compara el diccionario con `df.dtypes` mediante `assert`, y pasó en las 29 variables. Revisé las clasificaciones dudosas: `order_dow` es ordinal (codificada) y `order_hour_of_day` es discreta. Confirmé que `product_name` es `str` (pandas 3), no `object`.
+**Verificación y ajustes:** Se le dio a la IA la salida real de `df.dtypes` para que no inventara tipos. El notebook compara el diccionario con `df.dtypes` mediante `assert`, y pasó en las 29 variables. Se revisaron las clasificaciones dudosas: `order_dow` es ordinal (codificada) y `order_hour_of_day` es discreta. Se confirmó que `product_name` es `str` (pandas 3), no `object`.
 
 **Prompt 2:**
 
@@ -230,7 +230,7 @@ Formato: un DataFrame con las columnas accion y aplicada, y un assert final que 
 acción queda pendiente.
 ```
 
-**Verificación y ajustes:** Ejecuté la celda: las 7 comprobaciones devuelven `True` y el `assert` final pasa, así que no quedaron problemas pendientes de la EV05. Revisé que cada comprobación use columnas que sí se cargan (por ejemplo, la acción 5 usa `department` de `productos`, porque `items` no tiene `aisle`).
+**Verificación y ajustes:** Se ejecutó la celda: las 7 comprobaciones devuelven `True` y el `assert` final pasa, así que no quedaron problemas pendientes de la EV05. Se revisó que cada comprobación use columnas que sí se cargan (por ejemplo, la acción 5 usa `department` de `productos`, porque `items` no tiene `aisle`).
 
 ---
 
@@ -278,7 +278,7 @@ Un único bloque de código comentado que termine imprimiendo filas y columnas d
 </formato>
 ```
 
-**Verificación y ajustes:** Ejecuté el notebook desde `notebooks/` con `jupyter nbconvert --execute`. Cargó 478.952 pedidos, 4.545.007 artículos (5 columnas) y 49.694 productos. Comprobé que el notebook guardado no tiene rutas absolutas con mi usuario de Windows.
+**Verificación y ajustes:** Se ejecutó el notebook desde `notebooks/` con `jupyter nbconvert --execute`. Cargó 478.952 pedidos, 4.545.007 artículos (5 columnas) y 49.694 productos. Se comprobó que el notebook guardado no tiene rutas absolutas con el usuario de Windows.
 
 **Prompt 2:**
 
@@ -297,7 +297,7 @@ Si algo no coincide, el mensaje del assert debe decir qué tabla y qué columnas
 No uses bucles anidados.
 ```
 
-**Verificación y ajustes:** Los `assert` pasaron en las tres tablas. Para comprobar que sí detectan errores, cambié a propósito el tipo esperado de `order_hour_of_day` a `int16` y el `assert` falló. El mensaje solo mostraba el tipo obtenido, así que lo mejoré para que muestre los dos: `{'order_hour_of_day': 'obtenido int8, esperado int16'}`.
+**Verificación y ajustes:** Los `assert` pasaron en las tres tablas. Para comprobar que sí detectan errores, se cambió a propósito el tipo esperado de `order_hour_of_day` a `int16` y el `assert` falló. El mensaje solo mostraba el tipo obtenido, así que se mejoró para que muestre los dos: `{'order_hour_of_day': 'obtenido int8, esperado int16'}`.
 
 ---
 
@@ -337,7 +337,7 @@ Restricciones:
 Formato: código comentado y una tabla final con una fila por variable.
 ```
 
-**Verificación y ajustes:** Ejecuté las funciones y comparé sus resultados con `describe()`: la media, los cuartiles, el mínimo y el máximo coinciden (`n_items`: media 10,1, Q1 5, mediana 8, Q3 14). Confirmé en la documentación oficial de Pandas que `skew()`, `mode()` y `value_counts(normalize=True)` existen. Mantuve la restricción de calcular `reorder_rate` solo en los pedidos recurrentes.
+**Verificación y ajustes:** Se ejecutaron las funciones y se compararon sus resultados con `describe()`: la media, los cuartiles, el mínimo y el máximo coinciden (`n_items`: media 10,1, Q1 5, mediana 8, Q3 14). Se confirmó en la documentación oficial de Pandas que `skew()`, `mode()` y `value_counts(normalize=True)` existen. Se mantuvo la restricción de calcular `reorder_rate` solo en los pedidos recurrentes.
 
 **Prompt 2:**
 
@@ -366,7 +366,7 @@ Después redacta una interpretación de máximo 2 líneas por variable para mi n
 No uses cifras que no estén en la tabla.
 ```
 
-**Verificación y ajustes:** Le di a la IA mis resultados reales delimitados con comillas triples para que no inventara cifras. Corregí la lectura de la moda de `days_since_prior_order` (30): no significa que los clientes compren cada mes, porque 30 es el tope del registro («30 días o más»), como mostró el diagnóstico de la EV05. Comprobé que cada cifra de la interpretación aparece en una salida del notebook.
+**Verificación y ajustes:** Se le dieron a la IA los resultados reales delimitados con comillas triples para que no inventara cifras. Se corrigió la lectura de la moda de `days_since_prior_order` (30): no significa que los clientes compren cada mes, porque 30 es el tope del registro («30 días o más»), como mostró el diagnóstico de la EV05. Se comprobó que cada cifra de la interpretación aparece en una salida del notebook.
 
 ---
 
@@ -651,46 +651,63 @@ Formato: tabla con referencia | cómo se verificó | resultado | acción.
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code · Claude Opus 5.5 |
+| Técnica(s) de prompting | Rol, contexto estructurado, formato de salida, restricciones |
+| Objetivo del prompt | Actualizar el README para la entrega final: resultados con 2 figuras, enlace a la bitácora, estructura, instrucciones de ejecución y flujo de Git |
+| Evidencia del resultado | [`README.md`](README.md); [`docs/ai_conversations/09_versioning.md`](docs/ai_conversations/09_versioning.md) |
 
 ```text
+Actúa como revisor de repositorios de ciencia de datos. Actualiza el README.md del proyecto para la
+entrega final (EV09). El README actual ya documenta las etapas 1 (EV04) y 2 (EV07).
 
+Contexto:
+- Nuevos archivos: notebooks/analytical_report.ipynb, reports/analytical_report.md y .pdf,
+  reports/figures/ (9 PNG), prompts.md y docs/ai_conversations/.
+- Resultados: usa solo la respuesta a la pregunta y las recomendaciones de la sección 7 y 8 del
+  informe.
+
+Formato:
+1. Agrega la EV09 a la tabla de etapas.
+2. Sección "Resultados principales": la respuesta en un párrafo, 2 figuras del informe y las
+   3 recomendaciones principales.
+3. Sección "Uso de inteligencia artificial" con el enlace a prompts.md.
+4. Actualiza la estructura de carpetas, las instrucciones de ejecución y las dependencias.
+5. Actualiza el flujo de trabajo en Git (ramas y etiqueta v1.0.0).
+
+Restricciones:
+- No cambies las secciones de las etapas 1 y 2, salvo lo que haya quedado desactualizado.
+- Todos los enlaces deben ser rutas relativas que existan en el repositorio.
+- No escribas tiempos de ejecución sin medirlos.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Se comprobó que todos los enlaces relativos del README apuntan a archivos que existen. Se midió el tiempo de ejecución del notebook (unos 10 segundos) y se cambió el «alrededor de 1 minuto» del borrador por «menos de 1 minuto». Se aceptaron dos cambios que la IA propuso sin que se le pidieran: corregir la frase que decía que el proyecto «no usa histogramas» y citar la fuente original del dataset.
 
 **Prompt 2:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code · Claude Opus 5.5 |
+| Técnica(s) de prompting | Cadena de pensamiento (paso a paso), contexto estructurado, restricciones, autoverificación |
+| Objetivo del prompt | Obtener los comandos de Git, en orden, para publicar la rama, fusionarla en develop y main y crear la etiqueta v1.0.0, y una forma segura de probarlos |
+| Evidencia del resultado | Historial del repositorio (fusiones `--no-ff` y etiqueta `v1.0.0`); sección «Flujo de trabajo en Git» del [`README.md`](README.md); [`docs/ai_conversations/09_versioning.md`](docs/ai_conversations/09_versioning.md) |
 
 ```text
+Tengo estas ramas en GitHub: main, develop y feature/analytical-report (creada desde develop, con
+los commits de la EV09). La guía pide:
+1. publicar la rama feature/analytical-report;
+2. fusionarla en develop;
+3. fusionar develop en main;
+4. crear la etiqueta v1.0.0.
 
+Explica paso a paso los comandos de Git, en orden, y para cada uno qué hace.
+Restricciones:
+- Usa merge --no-ff para que quede registrado de qué rama viene cada fusión.
+- No uses comandos destructivos (reset --hard, push --force).
+- Antes de ejecutarlo en el repositorio real, dime cómo probar el flujo sin riesgo y cómo verificar
+  al final que todo quedó publicado.
 ```
 
-**Verificación y ajustes:**
-
-**Prompt 3:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
+**Verificación y ajustes:** Antes de tocar el repositorio real, el flujo se probó en un clon temporal. Las dos fusiones se hicieron sin conflictos y `git log --graph` mostró la integración esperada. `git describe --tags` devolvió `v1.0.0` y `git diff develop main` quedó vacío. La respuesta respetó la restricción de no usar comandos destructivos.
 
 ---
 
@@ -702,46 +719,53 @@ Formato: tabla con referencia | cómo se verificó | resultado | acción.
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code · Claude Opus 5.5 |
+| Técnica(s) de prompting | Rol, contexto estructurado, formato de salida, restricciones |
+| Objetivo del prompt | Estructurar una presentación de 8 a 10 minutos con 5 a 8 diapositivas y como máximo 3 figuras del informe |
+| Evidencia del resultado | Tabla de diapositivas en [`docs/ai_conversations/10_presentation.md`](docs/ai_conversations/10_presentation.md) |
 
 ```text
+Actúa como instructor de análisis de datos que prepara a un aprendiz para sustentar su proyecto.
 
+Contexto: el informe reports/analytical_report.md (pregunta, 4 subpreguntas, 9 figuras, 5 hallazgos
+y 5 recomendaciones) y el repositorio con los notebooks y prompts.md.
+
+Propón la estructura de una presentación de 8 a 10 minutos.
+Formato: tabla con diapositiva | contenido | figura del informe | minutos.
+Restricciones:
+- Entre 5 y 8 diapositivas.
+- Como máximo 3 figuras: elige las que mejor respondan la pregunta y justifica la elección.
+- Incluye una diapositiva sobre el uso de la IA y la verificación.
+- La suma de los minutos debe estar entre 8 y 10.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Se sumaron los tiempos: 9,0 minutos en 7 diapositivas. Se comprobó que las figuras elegidas (5, 7 y 8) existen en `reports/figures/` con el mismo número que en el informe, y que hay una diapositiva sobre el uso de la IA.
 
 **Prompt 2:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code · Claude Opus 5.5 |
+| Técnica(s) de prompting | Rol, few-shot, restricciones, formato de salida |
+| Objetivo del prompt | Practicar la sustentación con 6 preguntas difíciles del instructor (datos, métodos y conclusiones) y respuestas respaldadas por el notebook |
+| Evidencia del resultado | Banco de preguntas en [`docs/ai_conversations/10_presentation.md`](docs/ai_conversations/10_presentation.md) |
 
 ```text
+Ahora haz de jurado. Escribe 6 preguntas difíciles que un instructor podría hacerme sobre el
+proyecto: 2 sobre los datos, 2 sobre los métodos y 2 sobre las conclusiones.
 
+Ejemplo del tipo de pregunta y respuesta que busco:
+"""
+P: ¿Por qué usó la mediana y no la media para describir la canasta?
+R: Porque la distribución tiene asimetría positiva (1,56): unos pocos pedidos de hasta 127
+   artículos elevan la media a 10,1, mientras que la mediana (8) representa el pedido típico.
+"""
+
+Para cada pregunta da una respuesta corta (2-3 frases) que use solo cifras del informe y diga en
+qué celda del notebook o sección del informe está la evidencia.
 ```
 
-**Verificación y ajustes:**
-
-**Prompt 3:**
-
-| Campo | Registro |
-|---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
-
-```text
-
-```
-
-**Verificación y ajustes:**
+**Verificación y ajustes:** Se contrastaron con el notebook todas las cifras de las respuestas (28.817, 28.906, 450.046, 63,1 %, 10,10 → 9,28, 1,12, 0,47 y 80,4 %). En la pregunta 2 se usó la cifra exacta de pedidos con artículos (450.046 de 478.952), en lugar de un porcentaje que no aparece en ninguna salida. Cada respuesta indica la celda o la sección que la respalda.
 
 ---
 
@@ -797,40 +821,69 @@ Marca con una X las técnicas que aplicaste en cada apartado.
 
 | Apartado | Zero-shot | Few-shot | Rol | Contexto | Formato | Delimitadores | Restricciones | Paso a paso | Encadenamiento | Iterativo | Autoverificación | Alternativas |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1. Planteamiento | | | | | | | | | | | | |
-| 2. Diccionario de datos | | | | | | | | | | | | |
-| 3. Carga y validación | | | | | | | | | | | | |
-| 4. Análisis univariado | | | | | | | | | | | | |
-| 5. Análisis bivariado | | | | | | | | | | | | |
-| 6. Visualización | | | | | | | | | | | | |
-| 7. Hallazgos | | | | | | | | | | | | |
-| 8. Informe | | | | | | | | | | | | |
-| 9. Repositorio | | | | | | | | | | | | |
-| 10. Sustentación | | | | | | | | | | | | |
-| 11. Depuración | | | | | | | | | | | | |
+| 1. Planteamiento |  |  | X | X | X | X | X |  |  | X | X |  |
+| 2. Diccionario de datos |  | X |  | X | X | X |  |  |  |  | X |  |
+| 3. Carga y validación |  |  | X | X | X |  | X |  | X |  |  |  |
+| 4. Análisis univariado |  |  |  | X | X | X | X | X |  |  |  |  |
+| 5. Análisis bivariado |  |  |  | X |  | X | X | X | X |  |  |  |
+| 6. Visualización |  |  |  | X | X |  | X | X |  | X |  | X |
+| 7. Hallazgos |  | X |  |  | X | X | X |  |  |  | X |  |
+| 8. Informe |  |  | X | X | X |  | X |  |  |  | X |  |
+| 9. Repositorio |  |  | X | X | X |  | X | X |  |  | X |  |
+| 10. Sustentación |  | X | X | X | X |  | X |  |  |  |  |  |
+| 11. Depuración |  |  |  | X | X | X | X |  |  |  |  |  |
+
+Se usaron 11 de las 12 técnicas del catálogo. La técnica zero-shot se usó solo en la práctica del Momento 1, como punto de comparación con un prompt estructurado ([`docs/ai_conversations/00_prompt_practice.md`](docs/ai_conversations/00_prompt_practice.md)).
 
 ### 12.2 Errores de la IA que detectaste
 
 | Apartado | Qué respondió mal la IA | Cómo lo detectaste | Cómo lo corregiste |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| 4. Análisis univariado | Interpretó la moda de `days_since_prior_order` (30) como si los clientes compraran cada mes | Se contrastó con el diagnóstico de la EV05: 30 es el tope del registro | Se explicó como «30 días o más» en el notebook y en el informe |
+| 3. Carga y validación | El mensaje del `assert` de tipos mostraba solo el tipo obtenido, no el esperado | Se forzó un error a propósito (tipo esperado `int16`) y el mensaje no permitía saber qué se esperaba | Se pidió el ajuste: ahora muestra «obtenido int8, esperado int16» |
+| 5. Análisis bivariado | El primer código sumaba `n_reordered` y `n_items` en `Int16`, que admite como máximo 32.767, con grupos de millones de artículos | Se revisó el código antes de ejecutarlo | Se convierten a `Int64` antes de agrupar |
+| 11. Depuración | Usó `Series.corr(method='spearman')`, que requiere scipy, una librería que no está en `requirements.txt` | El notebook falló con `ModuleNotFoundError: No module named 'scipy'` | Se usó `DataFrame.corr(method='spearman')`, que no necesita scipy, y se comprobó con una prueba mínima |
+| 7. Hallazgos | Escribió «domingo y lunes suman el 34,8 %» y «produce y dairy eggs suman el 45,9 %», cifras que no estaban en los datos entregados: las obtuvo sumando porcentajes redondeados | Con un prompt de autoverificación se buscó cada cifra en las salidas del notebook | Se agregaron las dos cifras a `cifras_clave`. La salida dio 34,7 %, y se corrigió el texto. El mismo error (80,5 % en lugar de 80,4 %) se corrigió en la EV07 |
+| 8. Informe | Propuso como fuente del dataset una URL de Kaggle que responde 404 | Se consultó cada DOI y URL de las referencias | Se reemplazó por la publicación original de Instacart (Stanley, 2017), verificada en su copia de Internet Archive |
+| 8. Informe | Ordenó las figuras del informe según las subpreguntas, distinto de la numeración «Figura N.» que llevan las imágenes | Se revisó el PDF y se vio que el número del pie no coincidía con el título de la imagen | Se reordenaron las figuras con la numeración del notebook |
+| 9. Repositorio | Escribió en el README un tiempo de ejecución («alrededor de 1 minuto») sin medirlo | Se midió la ejecución con `nbconvert`: unos 10 segundos | Se cambió por «menos de 1 minuto» |
 
 ### 12.3 Reflexión final
 
-Responde en un párrafo cada pregunta:
+1. **¿En qué apartados te ayudó más la IA y por qué?** Me ayudó más en el análisis bivariado, la depuración y la revisión del informe. En el análisis bivariado escribió rápido el código de `groupby`, `pivot_table` y `merge` con validaciones que yo habría tardado más en armar. En la depuración explicó por qué fallaba Spearman y propuso una solución sin instalar otra librería. En la revisión del informe encontró cifras mal sumadas y una referencia que no existía. Ayudó menos en las decisiones de fondo, como qué pregunta responder o qué recomendar, porque eso depende de entender el negocio y los resultados.
 
-1. ¿En qué apartados te ayudó más la IA y por qué?
-2. ¿Qué técnica de prompting te dio mejores resultados? Da un ejemplo de cómo cambió la respuesta al aplicarla.
-3. ¿Qué decisiones del proyecto tomaste tú y no la IA?
-4. ¿Qué aprendiste sobre la forma de pedirle cosas a un asistente de IA?
+2. **¿Qué técnica de prompting te dio mejores resultados? Da un ejemplo de cómo cambió la respuesta al aplicarla.** La combinación de contexto estructurado, delimitadores y restricciones. En la práctica del Momento 1, el prompt zero-shot devolvió un código con `archivo.csv` y `columna`, nombres inventados que no se podían ejecutar. El prompt con mis columnas, el formato Parquet y la regla de los nulos devolvió un código que funcionó a la primera (media de 10,1 artículos). La autoverificación también fue clave: al pedirle que buscara cada cifra en las salidas del notebook, encontró el 34,8 % que en realidad era 34,7 %.
+
+3. **¿Qué decisiones del proyecto tomaste tú y no la IA?**
+   - Trabajar Instacart con un enfoque propio (horario y recompra) y no repetir los retos del curso, como el top de productos.
+   - Conservar los atípicos, porque son compras reales.
+   - No instalar scipy.
+   - Calcular la tasa de recompra como suma de recomprados entre suma de artículos, para que coincidiera con la EV07.
+   - Elegir el mapa de calor entre las tres alternativas.
+   - Priorizar las recomendaciones según su relación con los hallazgos.
+
+4. **¿Qué aprendiste sobre la forma de pedirle cosas a un asistente de IA?**
+   - Hay que darle los datos reales y decirle de forma explícita que no invente: cuando no tiene una cifra, la calcula o la supone, y a veces mal.
+   - Pedirle que revise su propia respuesta contra las salidas del notebook encuentra errores que a simple vista no se ven.
+   - Toda referencia debe comprobarse abriendo el enlace.
+   - Es mejor dividir el trabajo en prompts cortos y encadenados que pedir todo de una vez, porque así cada resultado se puede verificar antes de seguir.
 
 ### 12.4 Conversaciones completas (opcional)
 
 | Apartado | Enlace o archivo |
 |---|---|
-| | |
+| Momento 1. Práctica zero-shot frente a prompt estructurado | [`docs/ai_conversations/00_prompt_practice.md`](docs/ai_conversations/00_prompt_practice.md) |
+| 1. Planteamiento | [`docs/ai_conversations/01_planning.md`](docs/ai_conversations/01_planning.md) |
+| 2. Diccionario de datos | [`docs/ai_conversations/02_data_dictionary.md`](docs/ai_conversations/02_data_dictionary.md) |
+| 3. Carga y validación | [`docs/ai_conversations/03_data_loading.md`](docs/ai_conversations/03_data_loading.md) |
+| 4. Análisis univariado | [`docs/ai_conversations/04_univariate_analysis.md`](docs/ai_conversations/04_univariate_analysis.md) |
+| 5. Análisis bivariado | [`docs/ai_conversations/05_bivariate_analysis.md`](docs/ai_conversations/05_bivariate_analysis.md) |
+| 6. Visualización | [`docs/ai_conversations/06_visualization.md`](docs/ai_conversations/06_visualization.md) |
+| 7. Hallazgos | [`docs/ai_conversations/07_findings.md`](docs/ai_conversations/07_findings.md) |
+| 8. Informe | [`docs/ai_conversations/08_report.md`](docs/ai_conversations/08_report.md) |
+| 9. Repositorio | [`docs/ai_conversations/09_versioning.md`](docs/ai_conversations/09_versioning.md) |
+| 10. Sustentación | [`docs/ai_conversations/10_presentation.md`](docs/ai_conversations/10_presentation.md) |
+| 11. Depuración | [`docs/ai_conversations/11_debugging.md`](docs/ai_conversations/11_debugging.md) |
 
 ### 12.5 Declaración de uso responsable
 

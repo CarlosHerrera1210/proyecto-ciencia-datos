@@ -60,8 +60,8 @@ No uses cifras que no estén en la tabla.
 
 ## Verificación y ajustes
 
-- Ejecuté las funciones y comparé sus resultados con `describe()` en el mismo notebook: la media, los cuartiles, el mínimo y el máximo coinciden (por ejemplo, `n_items`: media 10,1, Q1 5, mediana 8, Q3 14).
-- Confirmé en la documentación de Pandas que `Series.skew()`, `Series.mode()` y `value_counts(normalize=True)` existen y hacen lo que dice la respuesta.
-- Ajusté la interpretación de `days_since_prior_order`. Una moda de 30 podría leerse como "los clientes compran cada mes", pero el diagnóstico de la EV05 muestra que 30 es el tope del registro, así que lo expliqué como "30 días o más".
+- Se ejecutaron las funciones y se compararon sus resultados con `describe()` en el mismo notebook: la media, los cuartiles, el mínimo y el máximo coinciden (por ejemplo, `n_items`: media 10,1, Q1 5, mediana 8, Q3 14).
+- Se confirmó en la documentación de Pandas que `Series.skew()`, `Series.mode()` y `value_counts(normalize=True)` existen y hacen lo que dice la respuesta.
+- Se ajustó la interpretación de `days_since_prior_order`. Una moda de 30 podría leerse como "los clientes compran cada mes", pero el diagnóstico de la EV05 muestra que 30 es el tope del registro, así que se explicó como "30 días o más".
 - Todas las cifras de la interpretación están en las salidas de las celdas.
 - **Evidencia:** sección "Momento 4. Análisis univariado" de `notebooks/analytical_report.ipynb`.

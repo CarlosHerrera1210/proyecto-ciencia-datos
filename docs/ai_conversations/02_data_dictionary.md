@@ -61,9 +61,9 @@ acción queda pendiente.
 
 ## Verificación y ajustes
 
-- Comparé cada `tipo_pandas` del diccionario con `df.dtypes`. El notebook lo comprueba con un `assert` que falla si una columna o un tipo no coincide, y pasó sin errores.
-- Revisé las clasificaciones dudosas. `order_dow` queda como **ordinal (codificada)** porque es un día de la semana aunque se guarde como número. `order_hour_of_day` queda como **discreta** porque en el análisis se usan su media y su desviación estándar.
-- Comprobé que `product_name` aparece como `str` y no como `object`, porque pandas 3 guarda el texto con ese tipo. El diccionario usa el tipo real.
+- Se comparó cada `tipo_pandas` del diccionario con `df.dtypes`. El notebook lo comprueba con un `assert` que falla si una columna o un tipo no coincide, y pasó sin errores.
+- Se revisaron las clasificaciones dudosas. `order_dow` queda como **ordinal (codificada)** porque es un día de la semana aunque se guarde como número. `order_hour_of_day` queda como **discreta** porque en el análisis se usan su media y su desviación estándar.
+- Se comprobó que `product_name` aparece como `str` y no como `object`, porque pandas 3 guarda el texto con ese tipo. El diccionario usa el tipo real.
 - La acción 5 se comprueba con `department` en `productos`, porque `items` se carga sin la columna `aisle`.
 - Resultado: las 7 acciones devuelven `True`; no quedan problemas pendientes de la EV05.
 - **Evidencia:** celdas "Diccionario de datos" y "Acciones de limpieza propuestas en la EV05" de `notebooks/analytical_report.ipynb`, y sección 4 de `reports/analytical_report.md`.
